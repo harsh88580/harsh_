@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harsh Chaudhary | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav-container">
+      <h1 class="logo">Harsh Chaudhary</h1>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2>About Me</h2>
+      <p>
+        Hello! I am a first-year B.Tech engineering student passionate about software development, problem-solving, and building responsive web applications.
+      </p>
+      <button id="toggleBioBtn" class="btn">Show More About Me</button>
+      <p id="extraBio" class="hidden">
+        Outside of academics, I enjoy exploring C++ programming, 3D CAD modeling, and learning modern web technologies to create practical, user-friendly projects.
+      </p>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="section bg-light">
+    <div class="container">
+      <h2>Educational Qualifications</h2>
+      <div class="card">
+        <h3>Bachelor of Technology (B.Tech)</h3>
+        <p><strong>Specialization:</strong> Computer Science & Engineering (1st Year)</p>
+        <p><strong>Year:</strong> 2026 – Present</p>
+      </div>
+      <div class="card">
+        <h3>Senior Secondary (Class 12)</h3>
+        <p><strong>Stream:</strong> Science (Physics, Chemistry, Mathematics)</p>
+        <p><strong>Completed:</strong> 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section">
+    <div class="container">
+      <h2>Technical Skills</h2>
+      <ul class="skills-list">
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript (ES6)</li>
+        <li>C++ Programming</li>
+        <li>3D CAD Modeling</li>
+        <li>Problem Solving</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section bg-light">
+    <div class="container">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <div class="card">
+          <h3>1. Personal Portfolio Website</h3>
+          <p>
+            A responsive single-page portfolio built using HTML, CSS, and JavaScript with interactive form validation.
+          </p>
+        </div>
+        <div class="card">
+          <h3>2. Student Grade Calculator</h3>
+          <p>
+            A console-based C++ program that computes GPA, percentages, and subject-wise performance summaries.
+          </p>
+        </div>
+        <div class="card">
+          <h3>3. Mechanical Bracket 3D Model</h3>
+          <p>
+            A precision-drafted 3D CAD assembly created using parametric sketching and extrusion tools.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2>Contact Me</h2>
+      <form id="contactForm" novalidate>
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your email">
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" placeholder="Write your message here..."></textarea>
+        </div>
+        <button type="submit" class="btn">Submit</button>
+        <p id="formFeedback" class="feedback"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Harsh Chaudhary. All rights reserved.</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // SHOW / HIDE EXTRA INFORMATION
+    const toggleBioBtn = document.getElementById("toggleBioBtn");
+    const extraBio = document.getElementById("extraBio");
+
+    toggleBioBtn.addEventListener("click", function () {
+      if (extraBio.classList.contains("hidden")) {
+        extraBio.classList.remove("hidden");
+        toggleBioBtn.textContent = "Show Less";
+      } else {
+        extraBio.classList.add("hidden");
+        toggleBioBtn.textContent = "Show More About Me";
+      }
+    });
+
+    // CONTACT FORM VALIDATION
+    const contactForm = document.getElementById("contactForm");
+    const formFeedback = document.getElementById("formFeedback");
+
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (name === "" || email === "" || message === "") {
+        formFeedback.style.color = "red";
+        formFeedback.textContent = "Please fill in all fields before submitting.";
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        formFeedback.style.color = "red";
+        formFeedback.textContent = "Please enter a valid email address.";
+        return;
+      }
+
+      formFeedback.style.color = "green";
+      formFeedback.textContent = "Thank you, " + name + "! Your message has been sent successfully.";
+      contactForm.reset();
+    });
+  </script>
+
+</body>
+</html>
